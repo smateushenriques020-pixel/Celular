@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>iPhone CEF</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:-apple-system,BlinkMacSystemFont,sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:transparent;
+}
+
+/* CELULAR */
+
+.phone{
+    position:absolute;
+
+    right:35px;
+    bottom:10px;
+
+    width:340px;
+    height:720px;
+
+    border-radius:50px;
+
+    background:
+    linear-gradient(
+    140deg,
+    #ff005d,
+    #7b2cff,
+    #009dff,
+    #ffffff
+    );
+
+    border:10px solid #111;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 0 40px rgba(0,0,0,0.8);
+}
+
+/* NOTCH */
+
+.notch{
+    position:absolute;
+
+    top:0;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:190px;
+    height:35px;
+
+    background:#000;
+
+    border-radius:0 0 25px 25px;
+
+    z-index:999;
+}
+
+/* STATUS */
+
+.status{
+    width:100%;
+    height:50px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 28px;
+
+    color:white;
+
+    font-size:15px;
+    font-weight:600;
+
+    text-shadow:0 0 5px black;
+}
+
+/* APPS */
+
+.apps{
+    margin-top:20px;
+
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+
+    gap:22px;
+
+    padding:22px;
+}
+
+.app{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    transition:0.2s;
+
+    cursor:pointer;
+}
+
+.app:hover{
+    transform:scale(1.12);
+}
+
+.icon{
+    width:64px;
+    height:64px;
+
+    border-radius:18px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:30px;
+
+    color:white;
+
+    margin-bottom:7px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,0.3);
+}
+
+.name{
+    color:white;
+
+    font-size:12px;
+    font-weight:500;
+
+    text-shadow:0 0 5px black;
+}
+
+/* ICONES */
+
+.mail{
+    background:#007aff;
+}
+
+.camera{
+    background:#2b2b2b;
+}
+
+.maps{
+    background:#34c759;
+}
+
+.chat{
+    background:#00c853;
+}
+
+.bank{
+    background:#ff9500;
+}
+
+.car{
+    background:#5856d6;
+}
+
+.store{
+    background:#0094ff;
+}
+
+.config{
+    background:#8e8e93;
+}
+
+/* DOCK */
+
+.dock{
+    position:absolute;
+
+    bottom:18px;
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:300px;
+    height:82px;
+
+    border-radius:28px;
+
+    background:rgba(255,255,255,0.18);
+
+    backdrop-filter:blur(20px);
+
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+}
+
+.dock .icon{
+    width:58px;
+    height:58px;
+
+    margin:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+    <div class="notch"></div>
+
+    <div class="status">
+        <span>09:41</span>
+        <span>
+            <i class="fa-solid fa-signal"></i>
+            <i class="fa-solid fa-wifi"></i>
+            <i class="fa-solid fa-battery-full"></i>
+        </span>
+    </div>
+
+    <div class="apps">
+
+        <div class="app" onclick="banco()">
+            <div class="icon bank">
+                <i class="fa-solid fa-building-columns"></i>
+            </div>
+            <div class="name">Banco</div>
+        </div>
+
+        <div class="app" onclick="carros()">
+            <div class="icon car">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div class="name">Carros</div>
+        </div>
+
+        <div class="app" onclick="chat()">
+            <div class="icon chat">
+                <i class="fa-solid fa-comment"></i>
+            </div>
+            <div class="name">Chat</div>
+        </div>
+
+        <div class="app" onclick="camera()">
+            <div class="icon camera">
+                <i class="fa-solid fa-camera"></i>
+            </div>
+            <div class="name">Camera</div>
+        </div>
+
+        <div class="app">
+            <div class="icon maps">
+                <i class="fa-solid fa-map-location-dot"></i>
+            </div>
+            <div class="name">Mapas</div>
+        </div>
+
+        <div class="app">
+            <div class="icon mail">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="name">Email</div>
+        </div>
+
+        <div class="app">
+            <div class="icon store">
+                <i class="fa-solid fa-store"></i>
+            </div>
+            <div class="name">Loja</div>
+        </div>
+
+        <div class="app">
+            <div class="icon config">
+                <i class="fa-solid fa-gear"></i>
+            </div>
+            <div class="name">Ajustes</div>
+        </div>
+
+    </div>
+
+    <div class="dock">
+
+        <div class="icon chat">
+            <i class="fa-solid fa-phone"></i>
+        </div>
+
+        <div class="icon mail">
+            <i class="fa-brands fa-safari"></i>
+        </div>
+
+        <div class="icon bank">
+            <i class="fa-solid fa-message"></i>
+        </div>
+
+        <div class="icon car">
+            <i class="fa-solid fa-music"></i>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function banco()
+{
+    console.log("Banco");
+}
+
+function carros()
+{
+    console.log("Carros");
+}
+
+function chat()
+{
+    console.log("Chat");
+}
+
+function camera()
+{
+    console.log("Camera");
+}
+
+</script>
+
+</body>
+</html>
